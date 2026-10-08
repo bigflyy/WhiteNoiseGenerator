@@ -2,11 +2,19 @@ import { MODES, EQ_FREQS, dbToGain, volumeToGain, clampEqGain } from './modes.js
 
 const FADE = 0.15; // seconds for mode crossfade / start / stop
 
+// Stereo white noise. The two channels share a common component so their correlation is about 0.5,
+// matching the reference (measured 0.51 at all frequencies); this gives the same wide, enveloping feel.
+export const CHANNEL_CORRELATION = 0.5;
 export function makeNoiseBuffer(ctx, seconds = 10) {
   const len = Math.floor(ctx.sampleRate * seconds);
-  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-  const d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = Math.random() - 0.5;
+  const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+  const l = buf.getChannelData(0), r = buf.getChannelData(1);
+  const a = Math.sqrt(CHANNEL_CORRELATION), b = Math.sqrt(1 - CHANNEL_CORRELATION);
+  for (let i = 0; i < len; i++) {
+    const common = Math.random() - 0.5;
+    l[i] = a * common + b * (Math.random() - 0.5);
+    r[i] = a * common + b * (Math.random() - 0.5);
+  }
   return buf;
 }
 

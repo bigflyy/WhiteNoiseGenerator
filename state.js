@@ -1,7 +1,7 @@
 import { MODE_IDS, EQ_FREQS, clampEqGain } from './modes.js';
 
 const KEY = 'noise-state-v1';
-export const DEFAULTS = Object.freeze({ mode: 'blocker', volume: 0.4, eq: {}, keepAwake: false });
+export const DEFAULTS = Object.freeze({ mode: 'blocker', volume: 0.3, eq: {}, keepAwake: false });
 
 const cloneDefaults = () => ({ ...DEFAULTS, eq: {} });
 

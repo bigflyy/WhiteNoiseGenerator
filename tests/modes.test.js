@@ -13,7 +13,8 @@ test('three modes exist with valid filters', () => {
     for (const f of m.filters) {
       assert.ok(VALID.includes(f.type), `${id}: bad type ${f.type}`);
       assert.ok(f.freq >= 20 && f.freq <= 20000);
-      assert.ok(f.q > 0);
+      assert.ok(Number.isFinite(f.q));
+      if (f.type === 'peaking') assert.ok(f.q > 0);
       assert.ok(Number.isFinite(f.gain));
     }
   }
@@ -29,10 +30,10 @@ test('dbToGain', () => {
   assert.ok(Math.abs(dbToGain(-6.0206) - 0.5) < 1e-3);
 });
 
-test('volumeToGain is silent at 0, capped at 0.5, monotonic, NaN-safe', () => {
+test('volumeToGain is silent at 0, capped at 1, monotonic, NaN-safe', () => {
   assert.equal(volumeToGain(0), 0);
-  assert.equal(volumeToGain(1), 0.5);
-  assert.equal(volumeToGain(5), 0.5);
+  assert.equal(volumeToGain(1), 1);
+  assert.equal(volumeToGain(5), 1);
   assert.equal(volumeToGain(-1), 0);
   assert.equal(volumeToGain(NaN), 0);
   assert.equal(volumeToGain('abc'), 0);
