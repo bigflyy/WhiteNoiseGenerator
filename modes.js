@@ -27,7 +27,7 @@ export const MODES = {
     trimDb: 0,
     filters: [
       { type: 'highpass', freq: 40, q: 0.7, gain: 0 },
-      { type: 'lowshelf', freq: 150, q: 0.7, gain: 8 },
+      { type: 'lowshelf', freq: 250, q: 0.7, gain: 10 },
       { type: 'peaking', freq: 1500, q: 0.7, gain: 2 },
       { type: 'lowpass', freq: 7000, q: 0.7, gain: 0 },
     ],
