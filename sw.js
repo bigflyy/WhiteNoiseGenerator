@@ -1,6 +1,6 @@
-const CACHE = 'noise-shield-v2'; // bump on every release so clients refresh
+const CACHE = 'noise-shield-v4'; // bump on every release so clients refresh
 const FILES = [
-  './', './index.html', './style.css', './app.js', './audio.js', './modes.js', './state.js',
+  './', './index.html', './style.css', './app.js', './audio.js', './modes.js', './state.js', './response.js', './curve.js',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
 ];
 

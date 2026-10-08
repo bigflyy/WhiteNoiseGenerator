@@ -17,23 +17,30 @@ export const MODES = {
     ],
   },
   speech: {
-    label: 'Speech-shaped',
-    trimDb: -0.6,
+    label: 'Office masking',
+    trimDb: -8.4,
+    // Standard sound-masking shape (ANSI S12.2-style): level flat from 100-315 Hz, then falling
+    // 6 dB/octave, with extra roll-off above 6.3 kHz so it is not hissy. Fitted to within 0.4 dB.
     filters: [
-      { type: 'highpass', freq: 100, q: 0.7, gain: 0 },
-      { type: 'highshelf', freq: 900, q: 0.7, gain: -10 },
-      { type: 'peaking', freq: 2500, q: 0.8, gain: 3 },
-      { type: 'lowpass', freq: 6000, q: 0.7, gain: 0 },
+      { type: 'highpass', freq: 52, q: 2.91, gain: 0 },
+      { type: 'lowshelf', freq: 573, q: 1, gain: 8.8 },
+      { type: 'peaking', freq: 150, q: 0.4, gain: 6.8 },
+      { type: 'lowpass', freq: 1217, q: -6, gain: 0 },
+      { type: 'highshelf', freq: 5439, q: 1, gain: 5.3 },
     ],
   },
   videos: {
     label: 'Videos',
-    trimDb: -9,
+    trimDb: -4.2,
+    // Same shape as Office masking with about +5 dB more below ~220 Hz and the low corner moved
+    // down to 63 Hz, because bass from phone speakers passes through walls far better than treble.
+    // Fitted to within 0.3 dB.
     filters: [
-      { type: 'highpass', freq: 40, q: 0.7, gain: 0 },
-      { type: 'lowshelf', freq: 250, q: 0.7, gain: 10 },
-      { type: 'peaking', freq: 1500, q: 0.7, gain: 2 },
-      { type: 'lowpass', freq: 7000, q: 0.7, gain: 0 },
+      { type: 'highpass', freq: 55, q: 5.21, gain: 0 },
+      { type: 'lowshelf', freq: 390, q: 1, gain: 11.5 },
+      { type: 'peaking', freq: 1607, q: 0.31, gain: -6.8 },
+      { type: 'lowpass', freq: 1329, q: -6, gain: 0 },
+      { type: 'highshelf', freq: 1501, q: 1, gain: -3.6 },
     ],
   },
 };

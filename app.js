@@ -1,6 +1,7 @@
 import { createEngine } from './audio.js';
 import { MODES, MODE_IDS, EQ_FREQS } from './modes.js';
 import { loadState, saveState } from './state.js';
+import { drawCurve } from './curve.js';
 
 const $ = (id) => document.getElementById(id);
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -71,6 +72,8 @@ function renderModes() {
   }
 }
 
+const redrawCurve = () => drawCurve($('curve'), state.mode, state.eq[state.mode]);
+
 function renderEq() {
   const box = $('eq'); box.textContent = '';
   const gains = state.eq[state.mode] || new Array(8).fill(0);
@@ -81,12 +84,13 @@ function renderEq() {
     inp.setAttribute('aria-label', `${f} Hz`);
     inp.addEventListener('input', () => {
       engine.setEq(i, Number(inp.value));
-      persist();
+      persist(); redrawCurve();
     });
     const t = document.createElement('span');
     t.textContent = f >= 1000 ? `${f / 1000}k` : String(f);
     l.append(inp, t); box.appendChild(l);
   });
+  redrawCurve();
 }
 
 $('play').addEventListener('click', () => (engine.playing ? pause() : play()));
@@ -98,6 +102,9 @@ $('reset-eq').addEventListener('click', () => {
   EQ_FREQS.forEach((_, i) => engine.setEq(i, 0));
   persist(); renderEq();
 });
+$('tune').addEventListener('toggle', redrawCurve);
+window.addEventListener('resize', redrawCurve);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawCurve);
 $('keep-awake').checked = state.keepAwake;
 $('keep-awake').addEventListener('change', (e) => { state.keepAwake = e.target.checked; persist(); syncWakeLock(); });
 

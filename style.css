@@ -25,6 +25,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); min-height: 32px; 
 .modes button[aria-checked=true] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .tune { width: 100%; }
 .tune summary { cursor: pointer; color: var(--muted); padding: 8px 0; min-height: 44px; }
+.curve { display: block; width: 100%; height: 130px; margin-top: 4px; }
 .eq { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 8px; }
 .eq label { display: grid; justify-items: center; gap: 4px; font-size: .75rem; color: var(--muted); }
 .eq input { writing-mode: vertical-lr; direction: rtl; width: 28px; height: 130px; min-height: 0; }
