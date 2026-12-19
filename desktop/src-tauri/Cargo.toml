@@ -1,0 +1,20 @@
+[package]
+name = "white-noise-generator"
+version = "0.1.0"
+description = "White Noise Generator as a desktop app: a window around the web app"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+# The same Tauri versions as the tauri-cli 2.13.1 in the build image.
+tauri-build = { version = "=2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "=2.13.1", features = [] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

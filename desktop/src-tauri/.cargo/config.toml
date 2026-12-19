@@ -1,0 +1,4 @@
+# Link the C runtime statically on Windows, so the program starts on a clean Windows without the Visual C++
+# runtime (VCRUNTIME140.dll). tauri.conf.json turns Tauri's own "hybrid" runtime off, which would clash.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

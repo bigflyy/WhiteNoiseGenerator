@@ -1,0 +1,6 @@
+# Build outputs of desktop/build.sh
+web/
+dist/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/icons/
