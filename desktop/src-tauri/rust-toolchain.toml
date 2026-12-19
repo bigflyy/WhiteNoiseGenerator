@@ -1,0 +1,4 @@
+# The Rust version of the build image (WARP's zapp-build images).
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
